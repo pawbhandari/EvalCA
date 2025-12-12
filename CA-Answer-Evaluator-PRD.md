@@ -619,7 +619,7 @@ Overall Score =
 ### Database Schema (Supabase)
 
 ```sql
--- Users table
+- Users table
 CREATE TABLE users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email VARCHAR(255) UNIQUE NOT NULL,
@@ -649,27 +649,27 @@ CREATE TABLE evaluations (
   image_urls TEXT[], -- array of image URLs in Supabase Storage
   image_count INT,
   
-  -- Scores (5 criteria)
-  conceptual_clarity_score INT (out of 20),
-  structure_format_score INT (out of 20),
-  technical_accuracy_score INT (out of 20),
-  application_analysis_score INT (out of 20),
-  presentation_score INT (out of 10),
+  -- Scores (5 criteria) with validation constraints
+  conceptual_clarity_score INT CHECK (conceptual_clarity_score >= 0 AND conceptual_clarity_score <= 20),
+  structure_format_score INT CHECK (structure_format_score >= 0 AND structure_format_score <= 20),
+  technical_accuracy_score INT CHECK (technical_accuracy_score >= 0 AND technical_accuracy_score <= 20),
+  application_analysis_score INT CHECK (application_analysis_score >= 0 AND application_analysis_score <= 20),
+  presentation_score INT CHECK (presentation_score >= 0 AND presentation_score <= 10),
   
   -- Overall
-  overall_score INT (out of 100),
+  overall_score INT CHECK (overall_score >= 0 AND overall_score <= 100),
   grade VARCHAR(5), -- A+, A, B+, B, C, D
   
   -- Feedback
-  strengths TEXT[] -- array of strength points
-  improvements TEXT[] -- array of improvement areas
-  recommendations TEXT[] -- array of actionable tips
-  key_points_detected INT, -- e.g., 8
-  key_points_expected INT, -- e.g., 10
-  missing_points TEXT[], -- array of missed key points
+  strengths TEXT[],
+  improvements TEXT[],
+  recommendations TEXT[],
+  key_points_detected INT,
+  key_points_expected INT,
+  missing_points TEXT[],
   
   -- Metadata
-  ocr_confidence DECIMAL, -- 0-1 score
+  ocr_confidence DECIMAL,
   processing_time_ms INT,
   
   created_at TIMESTAMP DEFAULT NOW(),
@@ -706,7 +706,7 @@ CREATE TABLE sample_answers (
   
   answer_text TEXT,
   answer_images TEXT[], -- array of image URLs
-  answer_score INT (out of 100),
+  answer_score INT CHECK (answer_score >= 0 AND answer_score <= 100),
   grade VARCHAR(5),
   
   -- Metadata
@@ -749,7 +749,7 @@ CREATE TABLE user_feedback (
   
   feedback_type VARCHAR(50), -- accurate, inaccurate, helpful, not_helpful
   comments TEXT,
-  rating INT (1-5 stars),
+  rating INT CHECK (rating >= 1 AND rating <= 5),
   
   created_at TIMESTAMP DEFAULT NOW()
 );
