@@ -34,11 +34,6 @@ An intelligent answer evaluation platform that:
 - EdTech platforms offering CA coaching
 - Individual students preparing for ICAI exams
 
-**Business Model:** (To be finalized)
-- Freemium: 3 free evaluations/month
-- Premium: ₹499/month or ₹4,999/year (unlimited evaluations)
-- B2B: Integration with coaching platforms (bulk licensing)
-
 ---
 
 ## 2. Product Vision & Goals
